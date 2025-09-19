@@ -1,3 +1,7 @@
+## [0.2.2] - Add MediaQuery extension
+
+- add MediaQuery extensions
+
 ## [0.2.1] - Add isSameMonth extension
 
 - add `isSameMonth` extension
