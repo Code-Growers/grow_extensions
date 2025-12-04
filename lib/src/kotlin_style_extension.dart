@@ -1,9 +1,9 @@
 extension FebuKotlinStyleExtension<T> on T? {
-  /// exact copy of kotlin like `let` operator. If called on not nil value inner function will be invoked with current value
-  /// Be sure to use optional chaining when expecting possible null values
+  /// Kotlin-like `let` operator. If called on a non-null value, the function is invoked with the current value.
+  /// Be sure to use optional chaining when expecting possible null values.
   /// ```dart
-  /// 1.let((int value) => value == 1) // true
-  /// null.let((int value) => value == 1) // ... nothing :)
+  /// 1.let((value) => value + 1) // 2
+  /// null.let((value) => value + 1) // null
   /// ```
   R? let<R>(R Function(T) func) {
     if (this != null) {
@@ -12,11 +12,11 @@ extension FebuKotlinStyleExtension<T> on T? {
     return null;
   }
 
-  /// exact copy of kotlin like `apply` operator. If called on not nil value inner function will be invoked
-  /// Be sure to use optional chaining when expecting possible null values
+  /// Kotlin-like `apply` operator. If called on a non-null value, the function is invoked with the current value.
+  /// Returns the original object.
   /// ```dart
-  /// 1.let(() => print('Meeeoow')) // Meeeoow
-  /// null.let(() => print('Puuurr')) // ... nothing :)
+  /// myObject.apply((it) => it.name = 'test') // returns myObject
+  /// null.apply((it) => it.name = 'test') // returns null
   /// ```
   T? apply(void Function(T) func) {
     if (this != null) {
@@ -25,27 +25,27 @@ extension FebuKotlinStyleExtension<T> on T? {
     return this;
   }
 
-  /// exact copy of kotlin like `also` operator. If called on not nil value inner function will be invoked with current value
-  /// Be sure to use optional chaining when expecting possible null values
-  /// Result of inner function invocation will be returned
+  /// Kotlin-like `also` operator. Calls the function with the current value and returns the original object.
+  /// Be sure to use optional chaining when expecting possible null values.
   /// ```dart
-  /// 1.also((int? value) => value) // 2
-  /// null.also((int? value) => value) // null :)
+  /// 1.also((value) => print(value)) // prints 1, returns 1
+  /// null.also((value) => print(value)) // prints null, returns null
   /// ```
-  R also<R>(R Function(T?) func) {
-    return func(this);
+  T? also(void Function(T?) func) {
+    func(this);
+    return this;
   }
 
-  /// exact copy of kotlin like `run` operator. If called on not nil value inner function will be invoked
-  /// Be sure to use optional chaining when expecting possible null values
-  /// Result of inner function invocation will be returned
+  /// Kotlin-like `run` operator. If called on a non-null value, the function is invoked and its result is returned.
+  /// Be sure to use optional chaining when expecting possible null values.
   /// ```dart
-  /// 1.run(() => 'Meeeoow') // Meeeoow
-  /// null.run(() => 'Puuurr') // ... nothing :)
+  /// 1.run(() => 'Meeeoow') // 'Meeeoow'
+  /// null.run(() => 'Puuurr') // null
   /// ```
-  void run(Function() func) {
+  R? run<R>(R Function() func) {
     if (this != null) {
-      func();
+      return func();
     }
+    return null;
   }
 }
