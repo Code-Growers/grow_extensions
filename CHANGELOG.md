@@ -1,3 +1,11 @@
+## [0.3.0] - Add test coverage, update numeric extensions, ....
+
+- add test coverage for all extensions
+- align kotlin extensions
+- update numeric extensions so they make more sense
+- add more numeric extension `isNegative`, `isPositive`, `isOdd`, `isEven`
+- bump to latest dart sdk [3.10.0]
+
 ## [0.2.2] - Add MediaQuery extension
 
 - add MediaQuery extensions
