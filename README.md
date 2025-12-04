@@ -42,4 +42,20 @@ MIT
 
 ## Test
 
-TODO
+Run all tests:
+
+```bash
+flutter test
+```
+
+Run a specific test file:
+
+```bash
+flutter test test/num_extension_test.dart
+```
+
+Run tests with coverage:
+
+```bash
+flutter test --coverage
+```

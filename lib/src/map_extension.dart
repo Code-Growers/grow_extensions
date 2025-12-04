@@ -24,14 +24,16 @@ extension FebuMapExtension<K, V> on Map<K, V> {
   /// ```dart
   /// final Map<String, dynamic> map = <String, dynamic>{ 'key': true, 'anotherKey': false, 'yetAnotherKey': null, 'ohMyAnotherKey': '' }; // <String, bool>{ 'key': true }
   /// ```
-  Map<K, V> get removeEmptyOrFalsy => this.removeEmpty.removeFalsy;
+  Map<K, V> get removeEmptyOrFalsy => removeEmpty.removeFalsy;
 
   /// remove keys defined by passed list
   /// ```dart
   /// final Map<String, dynamic> map = <String, dynamic>{ 'key': true, 'anotherKey': false, 'yetAnotherKey': null }.without(<String>['anotherKey', 'yetAnotherKey']); // <String, bool>{ 'key': true }
   /// ```
   Map<K, V> without(List<K> keysToRemove) {
-    keysToRemove.forEach((K key) => this..remove(key));
+    for (var key in keysToRemove) {
+      remove(key);
+    }
     return this;
   }
 }
