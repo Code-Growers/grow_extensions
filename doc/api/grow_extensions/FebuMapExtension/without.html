@@ -73,7 +73,9 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">Map&lt;K, V&gt; without(List&lt;K&gt; keysToRemove) {
-  keysToRemove.forEach((K key) =&gt; this..remove(key));
+  for (var key in keysToRemove) {
+    remove(key);
+  }
   return this;
 }</code></pre>
 </section>
@@ -103,7 +105,7 @@
 <footer>
   <span class="no-break">
     grow_extensions
-      0.2.2
+      0.3.0
   </span>
   
 </footer>

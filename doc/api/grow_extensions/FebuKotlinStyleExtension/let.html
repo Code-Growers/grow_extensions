@@ -64,10 +64,10 @@
     </section>
     
 <section class="desc markdown">
-  <p>exact copy of kotlin like <code>let</code> operator. If called on not nil value inner function will be invoked with current value
-Be sure to use optional chaining when expecting possible null values</p>
-<pre class="language-dart"><code class="language-dart">1.let((int value) =&gt; value == 1) // true
-null.let((int value) =&gt; value == 1) // ... nothing :)
+  <p>Kotlin-like <code>let</code> operator. If called on a non-null value, the function is invoked with the current value.
+Be sure to use optional chaining when expecting possible null values.</p>
+<pre class="language-dart"><code class="language-dart">1.let((value) =&gt; value + 1) // 2
+null.let((value) =&gt; value + 1) // null
 </code></pre>
 </section>
 
@@ -108,7 +108,7 @@ null.let((int value) =&gt; value == 1) // ... nothing :)
 <footer>
   <span class="no-break">
     grow_extensions
-      0.2.2
+      0.3.0
   </span>
   
 </footer>

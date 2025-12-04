@@ -64,10 +64,10 @@
     </section>
     
 <section class="desc markdown">
-  <p>exact copy of kotlin like <code>apply</code> operator. If called on not nil value inner function will be invoked
-Be sure to use optional chaining when expecting possible null values</p>
-<pre class="language-dart"><code class="language-dart">1.let(() =&gt; print('Meeeoow')) // Meeeoow
-null.let(() =&gt; print('Puuurr')) // ... nothing :)
+  <p>Kotlin-like <code>apply</code> operator. If called on a non-null value, the function is invoked with the current value.
+Returns the original object.</p>
+<pre class="language-dart"><code class="language-dart">myObject.apply((it) =&gt; it.name = 'test') // returns myObject
+null.apply((it) =&gt; it.name = 'test') // returns null
 </code></pre>
 </section>
 
@@ -108,7 +108,7 @@ null.let(() =&gt; print('Puuurr')) // ... nothing :)
 <footer>
   <span class="no-break">
     grow_extensions
-      0.2.2
+      0.3.0
   </span>
   
 </footer>

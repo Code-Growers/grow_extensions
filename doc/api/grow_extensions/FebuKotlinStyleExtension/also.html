@@ -27,7 +27,7 @@
     <li><a href="../../index.html">grow_extensions</a></li>
     <li><a href="../../grow_extensions/">grow_extensions.dart</a></li>
     <li><a href="../../grow_extensions/FebuKotlinStyleExtension.html">FebuKotlinStyleExtension<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></a></li>
-    <li class="self-crumb">also&lt;<wbr><span class="type-parameter">R</span>&gt; method</li>
+    <li class="self-crumb">also method</li>
   </ol>
   <div class="self-name">also</div>
   <form class="search navbar-right" role="search">
@@ -49,13 +49,13 @@
     data-above-sidebar="grow_extensions&#47;FebuKotlinStyleExtension-extension-sidebar.html"
     data-below-sidebar="">
     <div>
-<h1><span class="kind-method">also&lt;<wbr><span class="type-parameter">R</span>&gt;</span> method 
+<h1><span class="kind-method">also</span> method 
 </h1></div>
 
     <section class="multi-line-signature">
       
-<span class="returntype">R</span>
-<span class="name ">also</span>&lt;<wbr><span class="type-parameter">R</span>&gt;(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="also-param-func"><span class="type-annotation">R</span> <span class="parameter-name">func</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-"><span class="type-annotation">T?</span></span></li>
+<span class="returntype">T?</span>
+<span class="name ">also</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="also-param-func"><span class="type-annotation">void</span> <span class="parameter-name">func</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-"><span class="type-annotation">T?</span></span></li>
 </ol>)</span></li>
 </ol>)
 
@@ -64,11 +64,10 @@
     </section>
     
 <section class="desc markdown">
-  <p>exact copy of kotlin like <code>also</code> operator. If called on not nil value inner function will be invoked with current value
-Be sure to use optional chaining when expecting possible null values
-Result of inner function invocation will be returned</p>
-<pre class="language-dart"><code class="language-dart">1.also((int? value) =&gt; value) // 2
-null.also((int? value) =&gt; value) // null :)
+  <p>Kotlin-like <code>also</code> operator. Calls the function with the current value and returns the original object.
+Be sure to use optional chaining when expecting possible null values.</p>
+<pre class="language-dart"><code class="language-dart">1.also((value) =&gt; print(value)) // prints 1, returns 1
+null.also((value) =&gt; print(value)) // prints null, returns null
 </code></pre>
 </section>
 
@@ -76,8 +75,9 @@ null.also((int? value) =&gt; value) // null :)
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">R also&lt;R&gt;(R Function(T?) func) {
-  return func(this);
+  <pre class="language-dart"><code class="language-dart">T? also(void Function(T?) func) {
+  func(this);
+  return this;
 }</code></pre>
 </section>
 
@@ -94,7 +94,7 @@ null.also((int? value) =&gt; value) // null :)
     <li><a href="../../index.html">grow_extensions</a></li>
     <li><a href="../../grow_extensions/">grow_extensions</a></li>
     <li><a href="../../grow_extensions/FebuKotlinStyleExtension.html">FebuKotlinStyleExtension<span class="signature">&lt;<wbr><span class="type-parameter">T</span>&gt;</span></a></li>
-    <li class="self-crumb">also&lt;<wbr><span class="type-parameter">R</span>&gt; method</li>
+    <li class="self-crumb">also method</li>
 </ol>
 
     <h5>FebuKotlinStyleExtension extension on T?</h5>
@@ -106,7 +106,7 @@ null.also((int? value) =&gt; value) // null :)
 <footer>
   <span class="no-break">
     grow_extensions
-      0.2.2
+      0.3.0
   </span>
   
 </footer>
