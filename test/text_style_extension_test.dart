@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grow_extensions/grow_extensions.dart';
 
@@ -26,13 +26,15 @@ void main() {
 
     test('hidden sets color to transparent', () {
       const style = TextStyle();
-      expect(style.hidden.color, Colors.transparent);
+      expect(style.hidden.color, const Color(0x00000000));
     });
 
     test('withColor sets specified color', () {
       const style = TextStyle();
-      expect(style.withColor(Colors.red).color, Colors.red);
-      expect(style.withColor(Colors.blue).color, Colors.blue);
+      const red = Color(0xFFF44336);
+      const blue = Color(0xFF2196F3);
+      expect(style.withColor(red).color, red);
+      expect(style.withColor(blue).color, blue);
     });
   });
 }

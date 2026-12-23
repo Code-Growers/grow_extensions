@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:grow_extensions/grow_extensions.dart';
 
@@ -8,13 +8,11 @@ void main() {
       late MediaQueryData mediaQuery;
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) {
-              mediaQuery = context.mq;
-              return const SizedBox();
-            },
-          ),
+        Builder(
+          builder: (context) {
+            mediaQuery = context.mq;
+            return const SizedBox();
+          },
         ),
       );
 
@@ -27,13 +25,11 @@ void main() {
       await tester.pumpWidget(
         MediaQuery(
           data: const MediaQueryData(viewInsets: EdgeInsets.only(bottom: 100)),
-          child: MaterialApp(
-            home: Builder(
-              builder: (context) {
-                bottomInset = context.viewInsetsBottom;
-                return const SizedBox();
-              },
-            ),
+          child: Builder(
+            builder: (context) {
+              bottomInset = context.viewInsetsBottom;
+              return const SizedBox();
+            },
           ),
         ),
       );
@@ -47,13 +43,11 @@ void main() {
       await tester.pumpWidget(
         MediaQuery(
           data: const MediaQueryData(viewInsets: EdgeInsets.only(bottom: 100)),
-          child: MaterialApp(
-            home: Builder(
-              builder: (context) {
-                bottomInset = context.viewInsetsBottomWith(16);
-                return const SizedBox();
-              },
-            ),
+          child: Builder(
+            builder: (context) {
+              bottomInset = context.viewInsetsBottomWith(16);
+              return const SizedBox();
+            },
           ),
         ),
       );
@@ -67,13 +61,11 @@ void main() {
       await tester.pumpWidget(
         MediaQuery(
           data: const MediaQueryData(padding: EdgeInsets.only(top: 44)),
-          child: MaterialApp(
-            home: Builder(
-              builder: (context) {
-                topPadding = context.paddingTop;
-                return const SizedBox();
-              },
-            ),
+          child: Builder(
+            builder: (context) {
+              topPadding = context.paddingTop;
+              return const SizedBox();
+            },
           ),
         ),
       );
@@ -87,13 +79,11 @@ void main() {
       await tester.pumpWidget(
         MediaQuery(
           data: const MediaQueryData(padding: EdgeInsets.only(top: 44)),
-          child: MaterialApp(
-            home: Builder(
-              builder: (context) {
-                topPadding = context.paddingTopWith(10);
-                return const SizedBox();
-              },
-            ),
+          child: Builder(
+            builder: (context) {
+              topPadding = context.paddingTopWith(10);
+              return const SizedBox();
+            },
           ),
         ),
       );
@@ -107,13 +97,11 @@ void main() {
       await tester.pumpWidget(
         MediaQuery(
           data: const MediaQueryData(size: Size(400, 800)),
-          child: MaterialApp(
-            home: Builder(
-              builder: (context) {
-                width = context.width;
-                return const SizedBox();
-              },
-            ),
+          child: Builder(
+            builder: (context) {
+              width = context.width;
+              return const SizedBox();
+            },
           ),
         ),
       );
@@ -127,13 +115,11 @@ void main() {
       await tester.pumpWidget(
         MediaQuery(
           data: const MediaQueryData(size: Size(400, 800)),
-          child: MaterialApp(
-            home: Builder(
-              builder: (context) {
-                height = context.height;
-                return const SizedBox();
-              },
-            ),
+          child: Builder(
+            builder: (context) {
+              height = context.height;
+              return const SizedBox();
+            },
           ),
         ),
       );

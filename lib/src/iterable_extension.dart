@@ -31,7 +31,7 @@ extension FebuIterableExtension<T> on Iterable<T> {
   T lastWhereOrFallback(bool Function(T) condition, {required T fallback}) =>
       lastWhere(condition, orElse: () => fallback);
 
-  /// Element at index or null, wont throw on negative number 
+  /// Element at index or null, wont throw on negative number
   /// ```dart
   /// [1].atOrNull(0) // 1
   /// [1].atOrNull(2) // null

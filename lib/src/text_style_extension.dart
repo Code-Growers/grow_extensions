@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'build_context_extensions.dart';
 
@@ -31,7 +31,7 @@ extension FebuTextStyleExtension on TextStyle {
   /// ```dart
   /// TextStyle().hidden
   /// ```
-  TextStyle get hidden => withColor(Colors.transparent);
+  TextStyle get hidden => withColor(const Color(0x00000000));
 
   /// Creates a new TextStyle instance with new color
   /// ```dart

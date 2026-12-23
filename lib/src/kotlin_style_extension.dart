@@ -7,7 +7,7 @@ extension FebuKotlinStyleExtension<T> on T? {
   /// ```
   R? let<R>(R Function(T) func) {
     if (this != null) {
-      return func(this!);
+      return func(this as T);
     }
     return null;
   }

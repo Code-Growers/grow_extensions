@@ -1,3 +1,9 @@
+## [0.3.1] - Fix repository links, add example
+
+- fix repository and issue tracker links
+- stop importing the deprecated `package:flutter/material.dart`
+- add example
+
 ## [0.3.0] - Add test coverage, update numeric extensions, ....
 
 - add test coverage for all extensions

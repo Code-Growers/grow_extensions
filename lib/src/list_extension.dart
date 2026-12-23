@@ -16,9 +16,9 @@ extension FebuListExtension<T> on List<T> {
   /// ```dart
   /// <Cat>[Cat(name: 'Garfield'), Cat(name: 'Garfield')].uniqBy((Cat cat) => cat.name) // <Cat>[Cat(name: 'Garfield')]
   /// ```
-  List<T> uniqBy<T, Y>([Y Function(T element)? id, bool inplace = true]) {
+  List<E> uniqBy<E, Y>([Y Function(E element)? id, bool inplace = true]) {
     final ids = <dynamic>{};
-    final List<T> list = inplace ? this as List<T> : List<T>.from(this);
+    final List<E> list = inplace ? this as List<E> : List<E>.from(this);
     list.retainWhere((x) => ids.add(id != null ? id(x) : x as Y));
     return list;
   }
@@ -29,9 +29,10 @@ extension FebuListExtension<T> on List<T> {
   /// ```
   Map<K, List<T>> groupBy<K>(K Function(T element) key) {
     return fold<Map<K, List<T>>>(
-        <K, List<T>>{},
-        (Map<K, List<T>> map, T element) =>
-            map..putIfAbsent(key(element), () => []).add(element));
+      <K, List<T>>{},
+      (Map<K, List<T>> map, T element) =>
+          map..putIfAbsent(key(element), () => []).add(element),
+    );
   }
 
   /// when using simple structures create unique list using toSet method

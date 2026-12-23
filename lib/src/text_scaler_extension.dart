@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 const _kScaleMinInput = 1.0;
 const _kScaleMaxInput = 2.0;
